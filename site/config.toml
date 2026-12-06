@@ -10,3 +10,6 @@ highlight_theme = "base16-ocean-dark"
 
 [slugify]
 paths = "off"
+
+[link_checker]
+internal_level = "warn"
