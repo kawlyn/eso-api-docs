@@ -1,0 +1,25 @@
+# Local source mirrors and raw dumps
+sources/esoui/
+sources/ESOUIDocumentation.txt
+
+# Generated slices and runtime logs
+slices/*.txt
+slices/manifest.json
+logs/*
+!logs/.gitkeep
+
+# QA drift experiment outputs and internal working notes
+drift/
+agentNotes.md
+PLAN.md
+QA_Rules.md
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS and editor noise
+.DS_Store
+*.swp
+forgemini.txt

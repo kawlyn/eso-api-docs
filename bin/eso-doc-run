@@ -1,0 +1,29 @@
+#!/usr/bin/env fish
+# Convenience entrypoint wrapper for symlinking into ~/.local/bin.
+
+set -l scriptPath (realpath (status filename))
+set -l repoRoot (realpath (dirname "$scriptPath")/..)
+set -l subCommand $argv[1]
+
+if test -z "$subCommand"
+    echo "Usage: eso-doc-run <fetch|slice|pilot|batch|validate>"
+    exit 1
+end
+
+set -l extraArgs $argv[2..-1]
+
+switch $subCommand
+    case "fetch"
+        "$repoRoot/scripts/1_fetch_sources.fish" $extraArgs
+    case "slice"
+        python3 "$repoRoot/scripts/2_build_slices.py" $extraArgs
+    case "pilot"
+        "$repoRoot/scripts/3_run_batch.fish" --limit 10 $extraArgs
+    case "batch"
+        "$repoRoot/scripts/3_run_batch.fish" $extraArgs
+    case "validate"
+        python3 "$repoRoot/scripts/4_validate_docs.py" $extraArgs
+    case "*"
+        echo "Unknown subcommand: $subCommand" >&2
+        exit 1
+end

@@ -1,0 +1,13 @@
+# Merge this client block under `clients:` in ~/.config/aichat/config.yaml
+# Verify the exact model ID string with: curl -s http://localhost:13305/v1/models
+clients:
+  - type: openai-compatible
+    name: lemonade
+    api_base: http://localhost:13305/v1
+    api_key: lemonade-local
+    models:
+      - name: glm-4.7-flash
+        max_input_tokens: 4096
+        supports_function_calling: false
+        extra_fields:
+          repeat_penalty: 1.0
