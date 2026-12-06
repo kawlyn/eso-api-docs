@@ -1,6 +1,6 @@
 base_url = "https://kawlyn.github.io/eso-api-docs"
 title = "ESO Lua API Reference (101051)"
-description = "Grounded ESO Lua API documentation compiled from ESOUIDocumentation.txt and esoui call sites."
+description = "ESO Lua API documentation compiled from ESOUIDocumentation.txt and esoui call sites."
 compile_sass = false
 build_search_index = false
 
