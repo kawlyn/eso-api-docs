@@ -1,0 +1,50 @@
+name: Build and Deploy ESO API Docs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Zola & Pagefind
+        run: |
+          ZOLA_VER="0.19.2"
+          curl -sL "https://github.com/getzola/zola/releases/download/v${ZOLA_VER}/zola-v${ZOLA_VER}-x86_64-unknown-linux-gnu.tar.gz" | sudo tar -xz -C /usr/local/bin
+          PAGEFIND_VER="1.3.0"
+          curl -sL "https://github.com/CloudCannon/pagefind/releases/download/v${PAGEFIND_VER}/pagefind-v${PAGEFIND_VER}-x86_64-unknown-linux-musl.tar.gz" | sudo tar -xz -C /usr/local/bin
+
+      - name: Build site with Zola and index with Pagefind
+        run: |
+          zola --root site build
+          pagefind --site site/public
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/public
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

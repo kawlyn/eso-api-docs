@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ section.title }} — {{ config.title }}</title>
+  <link href="{{ get_url(path='pagefind/pagefind-ui.css') }}" rel="stylesheet">
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; background: #0f1117; color: #e6edf3; }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul.fn-list { columns: 2; column-gap: 2rem; list-style: none; padding: 0; font-family: monospace; font-size: 0.9rem; }
+    ul.fn-list li { break-inside: avoid; padding: 0.2rem 0; }
+    @media (max-width: 700px) { ul.fn-list { columns: 1; } }
+  </style>
+</head>
+<body>
+  <h1>{{ config.title }}</h1>
+  <p>{{ config.description }}</p>
+  <div id="search" style="margin: 1.5rem 0;"></div>
+  <ul class="fn-list">
+    {% for page in section.pages %}
+      <li><a href="{{ page.permalink }}">{{ page.title }}</a></li>
+    {% endfor %}
+  </ul>
+  <script src="{{ get_url(path='pagefind/pagefind-ui.js') }}"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      new PagefindUI({ element: "#search", showSubResults: false });
+    });
+  </script>
+</body>
+</html>
